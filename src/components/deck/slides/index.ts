@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { Agenda, Cover, Members } from "./Opening";
 import { Concept, Prep } from "./Overview";
+import { DirectProcess, DirectProsCons } from "./Direct";
 import { Parallel } from "./Parallel";
 import { PhasedProcess, PhasedProsCons, PhasedRiskExample } from "./Phased";
 import { PilotBugs, PilotConcept } from "./Pilot";
@@ -29,6 +30,16 @@ export const SLIDES: SlideDef[] = [
     title: "Mục tiêu, khó khăn, chuẩn bị",
     group: "Tổng quan",
     Component: Prep,
+  },
+  {
+    title: "Trực tiếp: khái niệm và quy trình",
+    group: "Trực tiếp",
+    Component: DirectProcess,
+  },
+  {
+    title: "Trực tiếp: ưu, nhược, rủi ro",
+    group: "Trực tiếp",
+    Component: DirectProsCons,
   },
   { title: "Chuyển đổi song song", group: "Song song", Component: Parallel },
   {

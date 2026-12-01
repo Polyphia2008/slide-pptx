@@ -1,5 +1,6 @@
 "use client";
 import { Sparkle } from "./Ornaments";
+import Streaks from "./Streaks";
 
 /** msv.vn sign-in style ambient layer: drifting blurred red orbs, dot grain, twinkles, meteors. */
 export default function Ambient({ dark }: { dark: boolean }) {
@@ -19,6 +20,7 @@ export default function Ambient({ dark }: { dark: boolean }) {
       <div className="orb orb-a" style={{ left: "-8%", top: "-18%", width: 760, height: 760, background: a }} />
       <div className="orb orb-b" style={{ right: "-10%", top: "10%", width: 680, height: 680, background: b }} />
       <div className="orb orb-c" style={{ left: "30%", bottom: "-30%", width: 820, height: 820, background: c }} />
+      <Streaks dark={dark} />
       <div className="noise absolute inset-0" />
       {sparks.map(([l, t, s, d], k) => (
         <Sparkle

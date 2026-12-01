@@ -15,7 +15,7 @@ const STEPS = [
 export function DataProcess() {
   return (
     <Frame
-      section="05 · Di chuyển dữ liệu (Data Migration)"
+      section="06 · Di chuyển dữ liệu (Data Migration)"
       title={
         <>
           Dữ liệu <Hl>đầy đủ, chính xác, nhất quán</Hl>
@@ -130,7 +130,7 @@ function SplitDiagram() {
 export function DataIssues() {
   return (
     <Frame
-      section="05 · Di chuyển dữ liệu · Vấn đề, kiểm tra"
+      section="06 · Di chuyển dữ liệu · Vấn đề, kiểm tra"
       title={
         <>
           Vấn đề thường gặp và <Hl>kiểm tra dữ liệu</Hl>

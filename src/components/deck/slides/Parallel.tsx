@@ -189,7 +189,7 @@ function Diagram() {
 export function Parallel() {
   return (
     <Frame
-      section="02 · Chuyển đổi song song (Parallel)"
+      section="03 · Chuyển đổi song song (Parallel)"
       title={
         <>
           Chạy <Hl>song song</Hl>, đối chiếu rồi tắt hệ thống cũ

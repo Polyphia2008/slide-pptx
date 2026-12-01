@@ -213,15 +213,16 @@ export function Prep() {
               <div className="mt-4 flex flex-1 flex-col justify-between gap-3">
                 {(
                   [
-                    ["Song song", 5],
-                    ["Từng giai đoạn", 6],
-                    ["Thí điểm", 9],
+                    ["Trực tiếp", 5],
+                    ["Song song", 7],
+                    ["Từng giai đoạn", 8],
+                    ["Thí điểm", 11],
                   ] as const
                 ).map(([n, to]) => (
                   <button
                     key={n}
                     onClick={() => goTo(to)}
-                    className="group flex flex-1 items-center justify-between rounded-2xl bg-card/90 px-6 text-left text-[32px] font-medium ring-1 ring-border transition-colors hover:bg-foreground hover:text-background"
+                    className="group flex flex-1 items-center justify-between rounded-2xl bg-card/90 px-6 text-left text-[30px] font-medium ring-1 ring-border transition-colors hover:bg-foreground hover:text-background"
                   >
                     {n}
                     <ArrowRight className="size-8 transition-transform group-hover:translate-x-1" />

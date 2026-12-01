@@ -2,6 +2,7 @@
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight } from "defeat-icons-react";
+import { animate, stagger, splitText } from "animejs";
 import { GemCard } from "../Ornaments";
 import { cn } from "@/lib/utils";
 import { EASE, Num, R, useDeck } from "../ui";
@@ -55,8 +56,8 @@ export function Cover() {
       </div>
       <div className="flex items-end justify-between">
         <R i={7}>
-          <p className="font-display max-w-[900px] text-[40px] leading-[1.25] font-medium tracking-tight">
-            Song song · Từng giai đoạn · Thí điểm
+          <p className="font-display max-w-[1100px] text-[38px] leading-[1.25] font-medium tracking-tight">
+            Trực tiếp · Song song · Từng giai đoạn · Thí điểm
           </p>
           <div className="mt-8 flex items-center gap-4 text-[26px] text-muted-foreground">
             Nhấn
@@ -306,6 +307,27 @@ export function Members() {
     return () => clearInterval(t);
   }, []);
   const shown = hover ?? active;
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const el = titleRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const split = splitText(el, { words: false, chars: true });
+    const anim = animate(split.chars, {
+      y: [
+        { to: "-3.5rem", ease: "outExpo", duration: 600 },
+        { to: 0, ease: "outBounce", duration: 800, delay: 100 },
+      ],
+      rotate: { from: "-1turn", delay: 0 },
+      delay: stagger(50),
+      ease: "inOutCirc",
+      loopDelay: 1000,
+      loop: true,
+    });
+    return () => {
+      anim.revert();
+      split.revert();
+    };
+  }, []);
   return (
     <section className="absolute inset-0 flex items-center px-[100px]">
       <div className="z-10 w-[780px]">
@@ -315,7 +337,7 @@ export function Members() {
           </div>
         </R>
         <R i={1}>
-          <h2 className="title !text-[110px]">
+          <h2 ref={titleRef} className="title !text-[110px]">
             Nhóm <span className="text-brand">7</span>
           </h2>
         </R>
@@ -371,11 +393,12 @@ export function Members() {
 /* ───────────────────────── 03 · Agenda ───────────────────────── */
 const AGENDA = [
   { n: 1, t: "Tổng quan chuyển đổi", s: ["Khái niệm, lý do", "Mục tiêu, khó khăn"], to: 3 },
-  { n: 2, t: "Chuyển đổi song song", s: ["Cơ chế vận hành", "Ưu, nhược điểm"], to: 5 },
-  { n: 3, t: "Chuyển đổi từng giai đoạn", s: ["Quy trình 6 bước", "Ví dụ siêu thị"], to: 6 },
-  { n: 4, t: "Chuyển đổi thí điểm", s: ["Chọn nơi thử nghiệm", "Phát hiện, sửa lỗi"], to: 9 },
-  { n: 5, t: "Di chuyển dữ liệu", s: ["Quy trình ETL", "Vấn đề, kiểm tra"], to: 11 },
-  { n: 6, t: "Rủi ro, kiểm thử, dự phòng", s: ["Kiểm thử", "Sao lưu, đào tạo"], to: 13 },
+  { n: 2, t: "Chuyển đổi trực tiếp", s: ["Tắt cũ, bật mới", "Ưu, nhược, rủi ro"], to: 5 },
+  { n: 3, t: "Chuyển đổi song song", s: ["Cơ chế vận hành", "Ưu, nhược điểm"], to: 7 },
+  { n: 4, t: "Chuyển đổi từng giai đoạn", s: ["Quy trình 6 bước", "Ví dụ siêu thị"], to: 8 },
+  { n: 5, t: "Chuyển đổi thí điểm", s: ["Chọn nơi thử nghiệm", "Phát hiện, sửa lỗi"], to: 11 },
+  { n: 6, t: "Di chuyển dữ liệu", s: ["Quy trình ETL", "Vấn đề, kiểm tra"], to: 13 },
+  { n: 7, t: "Rủi ro, kiểm thử, dự phòng", s: ["Kiểm thử", "Sao lưu, đào tạo"], to: 15 },
 ];
 export function Agenda() {
   const { goTo } = useDeck();
@@ -389,12 +412,12 @@ export function Agenda() {
       <R i={1}>
         <h2 className="title">Nội dung bài thuyết trình</h2>
       </R>
-      <div className="mt-8 grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-6">
+      <div className="mt-8 grid min-h-0 flex-1 grid-cols-12 grid-rows-2 gap-6">
         {AGENDA.map((a, k) => (
-          <R key={a.n} i={2 + k} className="h-full">
+          <R key={a.n} i={2 + k} className={cn("h-full", k < 3 ? "col-span-4" : "col-span-3")}>
             <button
               onClick={() => goTo(a.to)}
-              className="panel-tint group flex h-full w-full flex-col items-start justify-between rounded-[22px] p-9 text-left transition-transform duration-300 hover:-translate-y-1.5"
+              className="panel-tint group flex h-full w-full flex-col items-start justify-between rounded-[22px] p-8 text-left transition-transform duration-300 hover:-translate-y-1.5"
             >
               <div className="flex w-full items-center justify-between">
                 <Num n={a.n} />
@@ -403,12 +426,12 @@ export function Agenda() {
                 </span>
               </div>
               <div>
-                <div className="font-display text-[44px] leading-[1.1] font-semibold tracking-tight">
+                <div className={cn("font-display leading-[1.1] font-semibold tracking-tight", k < 3 ? "text-[44px]" : "text-[38px]")}>
                   {a.t}
                 </div>
                 <ul className="mt-4 space-y-1">
                   {a.s.map((x) => (
-                    <li key={x} className="flex items-center gap-3 text-[28px] text-foreground/70">
+                    <li key={x} className="flex items-center gap-3 text-[27px] text-foreground/70">
                       <span className="size-2.5 rounded-full bg-brand" />
                       {x}
                     </li>

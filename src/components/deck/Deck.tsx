@@ -30,6 +30,7 @@ import {
 import { SLIDES } from "./slides";
 import { DeckCtx, EASE } from "./ui";
 import Ambient from "./Ambient";
+import PaperPlane, { EXIT_MS } from "./PaperPlane";
 const Backdrop = dynamic(() => import("./Backdrop"), { ssr: false });
 const SWEEP_MASK =
   "linear-gradient(#000 40%, #0000 60%) 0 100% / 100% 300% no-repeat";
@@ -49,13 +50,17 @@ const SWEEP = {
     WebkitMaskPosition: "0% 0%",
     transition: { duration: 0.6, ease: EASE },
   },
+  /* old slide shrinks into a sheet of paper (it becomes the paper plane, see PaperPlane.tsx) */
   exit: (d: number) => ({
-    opacity: 0,
-    filter: "blur(8px)",
-    y: -24 * d,
-    maskPosition: "0% 100%",
-    WebkitMaskPosition: "0% 100%",
-    transition: { duration: 0.34, ease: [0.4, 0, 1, 1] as const },
+    scale: 0.16,
+    rotate: -7 * d,
+    opacity: [1, 1, 0],
+    filter: "blur(0px)",
+    transition: {
+      duration: EXIT_MS / 1000,
+      ease: [0.6, 0, 0.8, 0.4] as const,
+      opacity: { duration: EXIT_MS / 1000, times: [0, 0.9, 1] },
+    },
   }),
 };
 const W = 1920;
@@ -205,6 +210,7 @@ export default function Deck() {
                   <Slide />
                 </motion.div>
               </AnimatePresence>
+              <PaperPlane index={index} dir={dir} />
               <AnimatePresence initial={false}>
                 <motion.div
                   key={`band-${index}`}

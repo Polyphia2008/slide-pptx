@@ -35,7 +35,7 @@ const TESTS = [
 export function RiskTesting() {
   return (
     <Frame
-      section="06 · Rủi ro và kiểm thử"
+      section="07 · Rủi ro và kiểm thử"
       title={
         <>
           Nhận diện <Hl>rủi ro</Hl>, kiểm thử trước triển khai
@@ -131,7 +131,7 @@ const PLAN = [
 export function RiskPlan() {
   return (
     <Frame
-      section="06 · Sao lưu, đào tạo, dự phòng"
+      section="07 · Sao lưu, đào tạo, dự phòng"
       title={
         <>
           Sao lưu chắc, đào tạo kỹ, <Hl>dự phòng</Hl> rõ

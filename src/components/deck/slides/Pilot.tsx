@@ -8,7 +8,7 @@ import { Bullet, Label, Table } from "../parts";
 export function PilotConcept() {
   return (
     <Frame
-      section="04 · Chuyển đổi thí điểm (Pilot)"
+      section="05 · Chuyển đổi thí điểm (Pilot)"
       title={
         <>
           Thử ở <Hl>phạm vi nhỏ</Hl>, sửa lỗi rồi mở rộng
@@ -142,7 +142,7 @@ function Cycle() {
 export function PilotBugs() {
   return (
     <Frame
-      section="04 · Chuyển đổi thí điểm · Lỗi, ưu, nhược"
+      section="05 · Chuyển đổi thí điểm · Lỗi, ưu, nhược"
       title={
         <>
           Phát hiện và sửa lỗi <Hl>trước khi mở rộng</Hl>

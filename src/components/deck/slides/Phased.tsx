@@ -17,7 +17,7 @@ const STEPS = [
 export function PhasedProcess() {
   return (
     <Frame
-      section="03 · Chuyển đổi từng giai đoạn (Phased)"
+      section="04 · Chuyển đổi từng giai đoạn (Phased)"
       title={
         <>
           Chuyển <Hl>từng phần</Hl>, không chuyển cùng lúc
@@ -90,7 +90,7 @@ const SUIT = [
 export function PhasedProsCons() {
   return (
     <Frame
-      section="03 · Chuyển đổi từng giai đoạn · Ưu, nhược"
+      section="04 · Chuyển đổi từng giai đoạn · Ưu, nhược"
       title={
         <>
           Giảm rủi ro, đổi lại <Hl>tốn thời gian</Hl>
@@ -153,7 +153,7 @@ const STAGES = [
 export function PhasedRiskExample() {
   return (
     <Frame
-      section="03 · Chuyển đổi từng giai đoạn · Rủi ro, ví dụ"
+      section="04 · Chuyển đổi từng giai đoạn · Rủi ro, ví dụ"
       title={
         <>
           Khoanh vùng sự cố, ví dụ <Hl>siêu thị</Hl>
