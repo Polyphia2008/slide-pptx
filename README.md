@@ -18,7 +18,7 @@ Bộ slide dạng web (thay cho PowerPoint) cho tiểu luận Tin học, nội d
 1. Bìa
 2. Thành viên nhóm (SVG quỹ đạo + tiêu đề anime.js `splitText`)
 3. Mục lục (7 mục, bấm để nhảy tới phần)
-4. **Video mở bài** (`/videos/intro.mp4`, Discord viết lại app bằng Rust) - nằm giữa Mục lục và nội dung bài học
+4. **Video mở bài** (`/videos/intro.mp4`, Discord viết lại app bằng Rust) - nằm giữa Mục lục và nội dung bài học. Bấm thumbnail để mở trình phát giữa màn hình (nền mờ, nút phát/dừng, thanh tua, âm lượng, toàn màn hình; phím Space/←/→/↑/↓/M/F/Esc)
 5. Khái niệm và lý do chuyển đổi
 6. Mục tiêu, khó khăn, chuẩn bị
 7. Chuyển đổi trực tiếp: khái niệm và quy trình 4 bước
@@ -33,7 +33,7 @@ Bộ slide dạng web (thay cho PowerPoint) cho tiểu luận Tin học, nội d
 16. Di chuyển dữ liệu: vấn đề và kiểm tra
 17. Rủi ro và kiểm thử
 18. Sao lưu, đào tạo, dự phòng, kết luận
-19. Cảm ơn các bạn đã chú ý lắng nghe (thông tin nhóm, giảng viên)
+19. Cảm ơn các bạn đã chú ý lắng nghe (thông tin nhóm, giảng viên) + widget thả tim / chấm điểm 1-5 trái tim cho Nhóm 7 (`Hearts.tsx`)
 
 Nội dung đã rút gọn, cỡ chữ lớn (tiêu đề 78px, nội dung 28–32px trên khung 1920×1080) để người thuyết trình tự diễn giải.
 

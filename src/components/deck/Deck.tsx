@@ -120,7 +120,8 @@ export default function Deck() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if ((e.target as HTMLElement | null)?.tagName === "VIDEO") return;
+      /* video modal owns the keyboard while open */
+      if (document.querySelector("[data-video-modal]")) return;
       switch (e.key) {
         case "ArrowRight":
         case "ArrowDown":

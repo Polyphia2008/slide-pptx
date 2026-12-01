@@ -313,3 +313,31 @@
     animation: none;
   }
 }
+
+/* video modal range sliders */
+.vrange {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand) var(--p, 0%), rgba(255, 255, 255, 0.28) var(--p, 0%));
+  cursor: pointer;
+  outline: none;
+}
+.vrange::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--brand);
+}
+.vrange::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--brand);
+}
+.vrange:focus-visible { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); }

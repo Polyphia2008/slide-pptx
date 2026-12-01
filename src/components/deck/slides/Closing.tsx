@@ -2,6 +2,7 @@
 import { motion } from "motion/react";
 import { EASE, R } from "../ui";
 import { GemCard, GemHero } from "../Ornaments";
+import HeartRating from "../Hearts";
 
 const INFO = [
   "THUYẾT TRÌNH NHÓM 7",
@@ -48,13 +49,16 @@ export function Closing() {
         </R>
       </div>
       <motion.div
-        className="absolute top-1/2 right-[110px] size-[560px] -translate-y-1/2"
+        className="absolute top-[70px] right-[150px] size-[470px]"
         initial={{ opacity: 0, scale: 0.8, rotate: -12 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
         transition={{ duration: 1.2, delay: 0.4, ease: EASE }}
       >
         <GemHero className="size-full" />
       </motion.div>
+      <R i={8} className="absolute right-[100px] bottom-[96px] z-20 w-[680px]">
+        <HeartRating />
+      </R>
     </section>
   );
 }
