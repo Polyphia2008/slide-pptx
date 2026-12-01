@@ -6,6 +6,7 @@ import { PhasedProcess, PhasedProsCons, PhasedRiskExample } from "./Phased";
 import { PilotBugs, PilotConcept } from "./Pilot";
 import { DataIssues, DataProcess } from "./Data";
 import { RiskPlan, RiskTesting } from "./Risk";
+import { Closing } from "./Closing";
 export type SlideDef = {
   title: string;
   group: string;
@@ -67,4 +68,5 @@ export const SLIDES: SlideDef[] = [
   },
   { title: "Rủi ro và kiểm thử", group: "Rủi ro", Component: RiskTesting },
   { title: "Sao lưu, đào tạo, dự phòng", group: "Rủi ro", Component: RiskPlan },
+  { title: "Cảm ơn các bạn", group: "Kết thúc", Component: Closing },
 ];

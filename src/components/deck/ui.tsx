@@ -2,11 +2,14 @@
 import { motion } from "motion/react";
 import { createContext, useContext, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+
 type Ctx = { index: number; goTo: (i: number) => void };
 export const DeckCtx = createContext<Ctx>({ index: 0, goTo: () => {} });
 export const useDeck = () => useContext(DeckCtx);
 export const EASE = [0.22, 1, 0.36, 1] as const;
-/** Staggered reveal used by every slide. `i` is the order in the sequence. */ export function R({
+
+/** Staggered reveal used by every slide. `i` is the order in the sequence. */
+export function R({
   i = 0,
   className,
   children,
@@ -24,16 +27,19 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
       className={className}
       initial={{ opacity: 0, y, x }}
       animate={{ opacity: 1, y: 0, x: 0 }}
-      transition={{ duration: 0.65, delay: 0.1 + i * 0.07, ease: EASE }}
+      transition={{ duration: 0.65, delay: 0.25 + i * 0.07, ease: EASE }}
     >
-      {children}{" "}
+      {children}
     </motion.div>
   );
 }
+
 export function Hl({ children }: { children: ReactNode }) {
   return <span className="text-brand">{children}</span>;
 }
-/** Standard slide scaffold: eyebrow + title + body, authored on a 1920x1080 stage. */ export function Frame({
+
+/** Standard slide scaffold: eyebrow + title + body, authored on a 1920x1080 stage. */
+export function Frame({
   section,
   title,
   children,
@@ -45,19 +51,20 @@ export function Hl({ children }: { children: ReactNode }) {
   className?: string;
 }) {
   return (
-    <section className="absolute inset-0 flex flex-col px-[110px] pt-[72px] pb-[56px]">
+    <section className="absolute inset-0 flex flex-col px-[100px] pt-[56px] pb-[44px]">
       <R i={0}>
         <div className="eyebrow">
-          <span className="dot" /> {section}{" "}
+          <span className="dot" /> {section}
         </div>
       </R>
       <R i={1}>
         <h2 className="title">{title}</h2>
       </R>
-      <div className={cn("mt-8 min-h-0 flex-1", className)}>{children}</div>
+      <div className={cn("mt-7 min-h-0 flex-1", className)}>{children}</div>
     </section>
   );
 }
+
 export function Island({
   className,
   children,
@@ -67,12 +74,10 @@ export function Island({
   children: ReactNode;
   tint?: boolean;
 }) {
-  return (
-    <div className={cn("island", tint && "island-tint", className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn(tint ? "panel-tint rounded-[22px]" : "panel", className)}>{children}</div>;
 }
+
+/** Glossy red numbered badge (defeat.vn). */
 export function Num({
   n,
   className,
@@ -83,14 +88,15 @@ export function Num({
   return (
     <span
       className={cn(
-        "inline-flex size-[46px] shrink-0 items-center justify-center rounded-full bg-foreground font-mono text-[19px] font-medium text-background",
+        "gloss grid size-[58px] shrink-0 place-items-center rounded-full font-display text-[28px] font-semibold text-white ring-2 ring-white/70 dark:ring-white/20",
         className,
       )}
     >
-      {n}{" "}
+      {n}
     </span>
   );
 }
+
 export function IconBox({
   children,
   className,
@@ -101,11 +107,11 @@ export function IconBox({
   return (
     <span
       className={cn(
-        "inline-flex size-[52px] shrink-0 items-center justify-center rounded-2xl bg-tint text-brand-deep ring-1 ring-tint-edge [&_svg]:size-[26px] dark:text-[#ff8c91]",
+        "panel-tint inline-flex size-[80px] shrink-0 items-center justify-center rounded-[22px] text-brand-deep [&_svg]:size-[42px] dark:text-[#ff8c91]",
         className,
       )}
     >
-      {children}{" "}
+      {children}
     </span>
   );
 }

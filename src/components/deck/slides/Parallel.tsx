@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "motion/react";
 import { EASE, Frame, Hl, R } from "../ui";
-import { B, Bullet, Label } from "../parts";
+import { Bullet, Label } from "../parts";
 function Diagram() {
   const grow = (delay: number) => ({
     initial: { scaleX: 0 },
@@ -24,7 +24,7 @@ function Diagram() {
       role="img"
       aria-label="Sơ đồ chạy song song hai hệ thống"
     >
-      {/* time axis */}{" "}
+      {/* time axis */}
       <line
         x1="30"
         y1="296"
@@ -42,11 +42,11 @@ function Diagram() {
         x="910"
         y="322"
         textAnchor="end"
-        className="fill-muted-foreground font-mono text-[14px] tracking-[0.12em] uppercase"
+        className="fill-muted-foreground font-mono text-[20px] tracking-[0.12em] uppercase"
       >
-        Thời gian{" "}
+        Thời gian
       </text>
-      {/* parallel zone */}{" "}
+      {/* parallel zone */}
       <motion.rect
         x="300"
         y="46"
@@ -62,12 +62,12 @@ function Diagram() {
         x="515"
         y="34"
         textAnchor="middle"
-        className="fill-brand font-mono text-[15px] font-medium tracking-[0.12em] uppercase"
+        className="fill-brand font-mono text-[21px] font-medium tracking-[0.12em] uppercase"
         {...fade(1.3)}
       >
-        Vận hành song song{" "}
+        Vận hành song song
       </motion.text>
-      {/* old system */}{" "}
+      {/* old system */}
       <motion.rect
         x="30"
         y="86"
@@ -80,12 +80,12 @@ function Diagram() {
       <motion.text
         x="62"
         y="119"
-        className="fill-background font-display text-[22px] font-medium"
+        className="fill-background font-display text-[30px] font-medium"
         {...fade(0.9)}
       >
-        Hệ thống cũ{" "}
+        Hệ thống cũ
       </motion.text>
-      {/* new system */}{" "}
+      {/* new system */}
       <motion.rect
         x="300"
         y="184"
@@ -98,12 +98,12 @@ function Diagram() {
       <motion.text
         x="332"
         y="217"
-        className="fill-white font-display text-[22px] font-medium"
+        className="fill-white font-display text-[30px] font-medium"
         {...fade(1.2)}
       >
-        Hệ thống mới{" "}
+        Hệ thống mới
       </motion.text>
-      {/* data flowing into both */}{" "}
+      {/* data flowing into both */}
       {[360, 440, 520, 600, 680].map((x, i) => (
         <motion.g key={x} {...fade(1.5 + i * 0.1)}>
           <line
@@ -117,7 +117,7 @@ function Diagram() {
             style={{ animationDelay: `${i * 0.15}s` }}
           />
         </motion.g>
-      ))}{" "}
+      ))}
       <motion.g {...fade(1.8)}>
         <rect
           x="402"
@@ -130,27 +130,27 @@ function Diagram() {
           opacity="0"
         />
       </motion.g>
-      {/* compare badge */}{" "}
+      {/* compare badge */}
       <motion.g {...fade(1.9)}>
         <rect
-          x="415"
-          y="143"
-          width="200"
-          height="38"
+          x="390"
+          y="140"
+          width="250"
+          height="44"
           rx="19"
           className="fill-card stroke-brand"
           strokeWidth="2"
         />
         <text
           x="515"
-          y="168"
+          y="170"
           textAnchor="middle"
-          className="fill-foreground font-sans text-[17px] font-semibold"
+          className="fill-foreground font-sans text-[24px] font-semibold"
         >
-          Đối chiếu kết quả{" "}
+          Đối chiếu kết quả
         </text>
       </motion.g>
-      {/* switch-off marker */}{" "}
+      {/* switch-off marker */}
       <motion.g {...fade(2.2)}>
         <line
           x1="730"
@@ -167,9 +167,9 @@ function Diagram() {
           x="730"
           y="268"
           textAnchor="middle"
-          className="fill-foreground font-sans text-[16px] font-semibold"
+          className="fill-foreground font-sans text-[23px] font-semibold"
         >
-          Tắt hệ thống cũ{" "}
+          Tắt hệ thống cũ
         </text>
       </motion.g>
       <motion.g {...fade(1.4)}>
@@ -178,9 +178,9 @@ function Diagram() {
           x="300"
           y="268"
           textAnchor="middle"
-          className="fill-foreground font-sans text-[16px] font-semibold"
+          className="fill-foreground font-sans text-[23px] font-semibold"
         >
-          Đưa hệ thống mới vào{" "}
+          Đưa hệ thống mới vào
         </text>
       </motion.g>
     </svg>
@@ -189,71 +189,37 @@ function Diagram() {
 export function Parallel() {
   return (
     <Frame
-      section="03 · Chuyển đổi song song (Parallel Conversion)"
+      section="02 · Chuyển đổi song song (Parallel)"
       title={
         <>
-          Chạy <Hl>song song</Hl>, đối chiếu rồi mới tắt hệ thống cũ{" "}
+          Chạy <Hl>song song</Hl>, đối chiếu rồi tắt hệ thống cũ
         </>
       }
     >
       <div className="flex h-full flex-col gap-6">
-        <div className="grid grid-cols-[690px_1fr] gap-6">
-          <R i={2}>
-            <div className="island island-tint flex h-full flex-col p-8">
-              <Label>3.1 · Khái niệm và cơ chế</Label>
-              <p className="p-body my-auto !text-[23.5px] !leading-[1.5]">
-                Vận hành <B>đồng thời</B> cả hệ thống cũ và mới trong một khoảng
-                thời gian trước khi ngừng hẳn hệ thống cũ. Dữ liệu nghiệp vụ
-                thực tế được xử lý trên cả hai; kết quả đầu ra được{" "}
-                <B>đối chiếu liên tục</B> để kiểm tra độ chính xác và ổn định.
-                Chỉ khi hệ thống mới đủ tin cậy, không còn sai lệch đáng kể, mới
-                tắt hệ thống cũ.{" "}
-              </p>
-            </div>
-          </R>
-          <R i={3}>
-            <div className="island h-full px-6 py-4">
-              <Diagram />
-            </div>
-          </R>
-        </div>
+        <R i={2}>
+          <div className="panel h-[400px] px-8 py-4">
+            <Diagram />
+          </div>
+        </R>
         <div className="grid min-h-0 flex-1 grid-cols-2 gap-6">
           <R i={4} className="h-full">
-            <div className="island flex h-full flex-col p-8">
-              <Label>3.2 · Ưu điểm</Label>
-              <ul className="mt-5 flex flex-1 flex-col justify-around gap-3">
-                <Bullet>
-                  <B>An toàn, không gián đoạn:</B> hệ thống cũ vẫn chạy bình
-                  thường; hệ thống mới sự cố thì công việc vẫn liên tục.{" "}
-                </Bullet>
-                <Bullet>
-                  <B>Phát hiện lỗi hiệu quả:</B> so sánh đầu ra trên cùng dữ
-                  liệu thật để bắt sai sót về thuật toán, logic nghiệp vụ hoặc
-                  hiển thị.{" "}
-                </Bullet>
-                <Bullet>
-                  <B>Giảm áp lực cho người dùng:</B> có thời gian đệm để làm
-                  quen, vẫn có công cụ cũ làm điểm tựa.{" "}
-                </Bullet>
+            <div className="panel-tint flex h-full flex-col rounded-[22px] p-8">
+              <Label>Ưu điểm</Label>
+              <ul className="mt-4 flex flex-1 flex-col justify-around">
+                <Bullet>An toàn, không gián đoạn</Bullet>
+                <Bullet>Phát hiện lỗi nhờ đối chiếu</Bullet>
+                <Bullet>Người dùng có thời gian làm quen</Bullet>
               </ul>
             </div>
           </R>
           <R i={5} className="h-full">
-            <div className="island flex h-full flex-col p-8">
-              <Label>3.3 · Nhược điểm</Label>
-              <ul className="mt-5 flex flex-1 flex-col justify-around gap-3">
-                <Bullet kind="con">
-                  <B>Chi phí tăng cao:</B> duy trì cùng lúc hai hệ thống (máy
-                  chủ, điện năng, bản quyền, hỗ trợ kỹ thuật).{" "}
-                </Bullet>
-                <Bullet kind="con">
-                  <B>Khối lượng việc tăng:</B> nhập liệu hai lần, thêm công đối
-                  soát số liệu, dễ quá tải hoặc sai sót.{" "}
-                </Bullet>
-                <Bullet kind="con">
-                  <B>Thời gian kéo dài:</B> theo dõi, đối chiếu và xử lý chênh
-                  lệch khiến hoàn tất chậm hơn các phương pháp khác.{" "}
-                </Bullet>
+            <div className="panel flex h-full flex-col p-8">
+              <Label>Nhược điểm</Label>
+              <ul className="mt-4 flex flex-1 flex-col justify-around">
+                <Bullet kind="con">Chi phí cao (chạy hai hệ thống)</Bullet>
+                <Bullet kind="con">Nhập liệu và đối soát hai lần</Bullet>
+                <Bullet kind="con">Kéo dài thời gian hoàn tất</Bullet>
               </ul>
             </div>
           </R>

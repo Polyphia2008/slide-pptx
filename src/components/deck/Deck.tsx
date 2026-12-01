@@ -3,14 +3,14 @@ import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ChevronLeft,
+  ChevronMinimizeDiagonal,
   ChevronRight,
-  LayoutGrid,
-  Maximize,
-  Minimize,
+  FullScreen,
+  Grid,
   Moon,
   Sun,
-  X,
-} from "lucide-react";
+  Xmark,
+} from "defeat-icons-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,7 +29,35 @@ import {
 } from "@/components/ui/tooltip";
 import { SLIDES } from "./slides";
 import { DeckCtx, EASE } from "./ui";
+import Ambient from "./Ambient";
 const Backdrop = dynamic(() => import("./Backdrop"), { ssr: false });
+const SWEEP_MASK =
+  "linear-gradient(#000 40%, #0000 60%) 0 100% / 100% 300% no-repeat";
+const SWEEP = {
+  enter: (d: number) => ({
+    opacity: 0,
+    filter: "blur(10px)",
+    y: 34 * d,
+    maskPosition: "0% 100%",
+    WebkitMaskPosition: "0% 100%",
+  }),
+  center: {
+    opacity: 1,
+    filter: "blur(0px)",
+    y: 0,
+    maskPosition: "0% 0%",
+    WebkitMaskPosition: "0% 0%",
+    transition: { duration: 0.6, ease: EASE },
+  },
+  exit: (d: number) => ({
+    opacity: 0,
+    filter: "blur(8px)",
+    y: -24 * d,
+    maskPosition: "0% 100%",
+    WebkitMaskPosition: "0% 100%",
+    transition: { duration: 0.34, ease: [0.4, 0, 1, 1] as const },
+  }),
+};
 const W = 1920;
 const H = 1080;
 const BAR = 76;
@@ -133,6 +161,7 @@ export default function Deck() {
     <TooltipProvider delayDuration={150}>
       <DeckCtx.Provider value={{ index, goTo }}>
         <main className="fixed inset-0 overflow-hidden bg-background">
+          <Ambient dark={dark} />
           <Backdrop index={index} total={total} dark={dark} />
           {/* soft veil keeps text readable above the 3D layer */}{" "}
           <div
@@ -141,7 +170,7 @@ export default function Deck() {
               background:
                 index === 0
                   ? "radial-gradient(ellipse at 30% 50%, color-mix(in oklab, var(--background) 70%, transparent) 0%, color-mix(in oklab, var(--background) 8%, transparent) 75%)"
-                  : "radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--background) 78%, transparent) 0%, color-mix(in oklab, var(--background) 52%, transparent) 100%)",
+                  : "radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--background) 52%, transparent) 0%, color-mix(in oklab, var(--background) 30%, transparent) 100%)",
             }}
           />
           <div
@@ -164,12 +193,37 @@ export default function Deck() {
                   key={index}
                   custom={dir}
                   className="absolute inset-0"
-                  initial={{ opacity: 0, x: dir * 70 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: dir * -70 }}
-                  transition={{ duration: 0.32, ease: EASE }}
+                  variants={SWEEP}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  style={{
+                    WebkitMask: SWEEP_MASK,
+                    mask: SWEEP_MASK,
+                  }}
                 >
                   <Slide />
+                </motion.div>
+              </AnimatePresence>
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={`band-${index}`}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20"
+                  initial={{ opacity: 1 }}
+                  animate={{ opacity: 0 }}
+                  transition={{ duration: 0.01, delay: 0.9 }}
+                >
+                  <motion.span
+                    className="absolute inset-x-0 block h-[220px]"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, transparent, color-mix(in oklab, var(--brand) 22%, transparent) 50%, transparent)",
+                    }}
+                    initial={{ y: dir > 0 ? 1180 : -300 }}
+                    animate={{ y: dir > 0 ? -300 : 1180 }}
+                    transition={{ duration: 0.75, ease: EASE, delay: 0.1 }}
+                  />
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -219,7 +273,7 @@ export default function Deck() {
                   aria-label="Tổng quan"
                   onClick={() => setOverview(true)}
                 >
-                  <LayoutGrid />
+                  <Grid />
                 </Button>
               </Tip>
               <Tip label="Sáng / tối (T)">
@@ -232,7 +286,7 @@ export default function Deck() {
               </Tip>
               <Tip label="Toàn màn hình (F)">
                 <Button aria-label="Toàn màn hình" onClick={toggleFull}>
-                  {full ? <Minimize /> : <Maximize />}{" "}
+                  {full ? <ChevronMinimizeDiagonal /> : <FullScreen />}{" "}
                 </Button>
               </Tip>
             </div>
@@ -250,7 +304,7 @@ export default function Deck() {
                 </div>
                 <DialogClose asChild>
                   <Button aria-label="Đóng">
-                    <X />
+                    <Xmark />
                   </Button>
                 </DialogClose>
               </div>

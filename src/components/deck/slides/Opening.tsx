@@ -1,9 +1,10 @@
 "use client";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "defeat-icons-react";
+import { GemCard } from "../Ornaments";
 import { cn } from "@/lib/utils";
-import { EASE, R, useDeck } from "../ui";
+import { EASE, Num, R, useDeck } from "../ui";
 /* ───────────────────────── 01 · Cover ───────────────────────── */ function Mask({
   i,
   children,
@@ -26,21 +27,21 @@ import { EASE, R, useDeck } from "../ui";
 }
 export function Cover() {
   return (
-    <section className="absolute inset-0 flex flex-col justify-between px-[110px] pt-[84px] pb-[64px]">
+    <section className="absolute inset-0 flex flex-col justify-between px-[100px] pt-[80px] pb-[60px]">
       <R i={0}>
         <div className="eyebrow">
-          <span className="dot" /> Tiểu luận Tin học · Nhóm 7 · Chủ đề 14{" "}
+          <span className="dot" /> Tiểu luận Tin học · Nhóm 7 · Chủ đề 14
         </div>
       </R>
       <div>
-        <h1 className="font-display text-[150px] leading-[0.98] font-semibold tracking-[-0.055em]">
+        <h1 className="font-display text-[168px] leading-[0.98] font-semibold tracking-[-0.055em]">
           <Mask i={0}>Chuyển đổi</Mask>
           <Mask i={1}>
             hệ thống{" "}
             <span className="relative inline-block text-foreground/35">
-              cũ{" "}
+              cũ
               <motion.span
-                className="absolute top-1/2 left-[-2%] h-[8px] w-[104%] origin-left rounded-full bg-brand"
+                className="absolute top-1/2 left-[-2%] h-[9px] w-[104%] origin-left rounded-full bg-brand"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.7, delay: 1.25, ease: EASE }}
@@ -51,34 +52,33 @@ export function Cover() {
             sang <span className="text-brand">mới.</span>
           </Mask>
         </h1>
-        <R i={6}>
-          <p className="p-body mt-12 max-w-[980px] !text-[30px] !leading-[1.45]">
-            Các phương pháp chuyển đổi: song song, từng giai đoạn, thí điểm,
-            cùng với di chuyển dữ liệu, kiểm thử và kế hoạch dự phòng.{" "}
+      </div>
+      <div className="flex items-end justify-between">
+        <R i={7}>
+          <p className="font-display max-w-[900px] text-[40px] leading-[1.25] font-medium tracking-tight">
+            Song song · Từng giai đoạn · Thí điểm
           </p>
+          <div className="mt-8 flex items-center gap-4 text-[26px] text-muted-foreground">
+            Nhấn
+            <kbd className="rounded-lg bg-card px-4 py-1.5 font-mono text-[24px] text-foreground ring-1 ring-border">
+              →
+            </kbd>
+            để bắt đầu
+          </div>
+        </R>
+        <R i={8}>
+          <GemCard className="h-[250px] w-[640px]" bodyClassName="px-8 pt-6 pb-7" tag="Nhóm trưởng">
+            <div>
+              <div className="font-display text-[50px] leading-tight font-semibold tracking-tight">
+                Trần Lê Phú Quý
+              </div>
+              <div className="mt-1 font-mono text-[28px] tracking-widest text-amber-200">
+                26722791
+              </div>
+            </div>
+          </GemCard>
         </R>
       </div>
-      <R i={8}>
-        <div className="flex items-end justify-between">
-          <div>
-            <div className="label">Nhóm trưởng</div>
-            <div className="font-display mt-2 text-[30px] font-medium tracking-tight">
-              Trần Lê Phú Quý
-            </div>
-          </div>
-          <div className="flex items-center gap-4 text-[20px] text-muted-foreground">
-            Nhấn{" "}
-            <kbd className="rounded-lg bg-card px-3.5 py-1.5 font-mono text-[18px] text-foreground ring-1 ring-border">
-              →
-            </kbd>{" "}
-            hoặc{" "}
-            <kbd className="rounded-lg bg-card px-3.5 py-1.5 font-mono text-[18px] text-foreground ring-1 ring-border">
-              Space
-            </kbd>{" "}
-            để bắt đầu{" "}
-          </div>
-        </div>
-      </R>
     </section>
   );
 }
@@ -126,7 +126,7 @@ function Orbit({
     }));
   }, []);
   const labelW = useMemo(
-    () => MEMBERS[active].name.length * 11.4 + 44,
+    () => MEMBERS[active].name.length * 15.5 + 56,
     [active],
   );
   const labelWRef = useRef(labelW);
@@ -151,7 +151,7 @@ function Orbit({
         if (i === activeRef.current && label.current) {
           const w = labelWRef.current;
           const lx = Math.max(w / 2 + 8, Math.min(SIZE - w / 2 - 8, x));
-          const ly = y < 120 ? y + 62 : y - 62;
+          const ly = y < 130 ? y + 72 : y - 72;
           label.current.setAttribute("transform", `translate(${lx} ${ly})`);
         }
       });
@@ -230,7 +230,7 @@ function Orbit({
         x={C}
         y={C - 2}
         textAnchor="middle"
-        className="fill-white font-display text-[34px] font-semibold"
+        className="fill-white font-display text-[42px] font-semibold"
       >
         Quý{" "}
       </text>
@@ -238,7 +238,7 @@ function Orbit({
         x={C}
         y={C + 28}
         textAnchor="middle"
-        className="fill-white/85 font-mono text-[12.5px] tracking-[0.14em] uppercase"
+        className="fill-white/85 font-mono text-[16px] tracking-[0.14em] uppercase"
       >
         Nhóm trưởng{" "}
       </text>
@@ -255,9 +255,9 @@ function Orbit({
             onMouseLeave={() => onHover(null)}
             className="cursor-pointer"
           >
-            {on && <circle r={42} className="fill-brand/15" />}{" "}
+            {on && <circle r={52} className="fill-brand/15" />}{" "}
             <circle
-              r={on ? 31 : 26}
+              r={on ? 38 : 32}
               className={on ? "fill-brand" : "fill-card stroke-foreground/30"}
               strokeWidth={1.6}
             />
@@ -265,7 +265,7 @@ function Orbit({
               y={7}
               textAnchor="middle"
               className={cn(
-                "font-mono text-[19px] font-medium",
+                "font-mono text-[25px] font-medium",
                 on ? "fill-white" : "fill-foreground",
               )}
             >
@@ -277,16 +277,16 @@ function Orbit({
       <g ref={label} pointerEvents="none">
         <rect
           x={-labelW / 2}
-          y={-20}
+          y={-27}
           width={labelW}
-          height={40}
-          rx={20}
+          height={54}
+          rx={27}
           className="fill-foreground"
         />
         <text
-          y={6.5}
+          y={9}
           textAnchor="middle"
-          className="fill-background font-sans text-[18px] font-medium"
+          className="fill-background font-sans text-[25px] font-medium"
         >
           {MEMBERS[active].name}{" "}
         </text>
@@ -307,77 +307,58 @@ export function Members() {
   }, []);
   const shown = hover ?? active;
   return (
-    <section className="absolute inset-0 flex items-center px-[110px]">
-      <div className="z-10 w-[700px]">
+    <section className="absolute inset-0 flex items-center px-[100px]">
+      <div className="z-10 w-[780px]">
         <R i={0}>
           <div className="eyebrow">
-            <span className="dot" /> Mở đầu · Thành viên{" "}
+            <span className="dot" /> Mở đầu · Thành viên
           </div>
         </R>
         <R i={1}>
-          <h2 className="title !text-[84px]">
+          <h2 className="title !text-[110px]">
             Nhóm <span className="text-brand">7</span>
           </h2>
         </R>
-        <R i={2}>
-          <p className="p-body mt-4 max-w-[640px] !text-[23px]">
-            Chủ đề 14 · Các phương pháp chuyển đổi hệ thống cũ sang mới.{" "}
-          </p>
-        </R>
-        <R i={3} className="mt-9">
-          <div className="island flex items-center gap-5 !rounded-2xl bg-brand px-6 py-4 !text-white !shadow-none">
-            <span className="inline-flex size-[44px] items-center justify-center rounded-full bg-white/20 font-mono text-[18px]">
-              ★{" "}
-            </span>
+        <R i={3} className="mt-6">
+          <div className="gloss flex items-center gap-5 rounded-[22px] px-7 py-4 text-white ring-2 ring-white/60 dark:ring-white/20">
             <div className="flex-1">
-              <div className="font-mono text-[14px] tracking-[0.14em] text-white/75 uppercase">
+              <div className="font-mono text-[18px] tracking-[0.14em] text-white/80 uppercase">
                 Nhóm trưởng
               </div>
-              <div className="font-display text-[26px] font-semibold tracking-tight">
+              <div className="font-display text-[40px] leading-tight font-semibold tracking-tight">
                 {LEADER.name}
               </div>
             </div>
-            <span className="font-mono text-[19px] text-white/90">
-              {LEADER.id}
-            </span>
+            <span className="font-mono text-[26px] text-white/90">{LEADER.id}</span>
           </div>
         </R>
-        <ul
-          className="mt-3 flex flex-col gap-[6px]"
-          onMouseLeave={() => setHover(null)}
-        >
+        <ul className="mt-4 flex flex-col gap-[4px]" onMouseLeave={() => setHover(null)}>
           {MEMBERS.map((m, i) => (
             <R key={m.id} i={4 + i * 0.6} y={14}>
               <li
                 onMouseEnter={() => setHover(i)}
                 className={cn(
-                  "flex cursor-default items-center gap-5 rounded-xl px-5 py-[9px] transition-colors",
-                  shown === i
-                    ? "bg-tint ring-1 ring-tint-edge"
-                    : "hover:bg-muted/70",
+                  "flex cursor-default items-center gap-5 rounded-2xl px-6 py-[7px] transition-colors",
+                  shown === i ? "panel-tint" : "hover:bg-muted/70",
                 )}
               >
                 <span
                   className={cn(
-                    "w-8 font-mono text-[17px]",
+                    "w-11 font-mono text-[25px]",
                     shown === i ? "text-brand" : "text-muted-foreground",
                   )}
                 >
-                  {String(i + 1).padStart(2, "0")}{" "}
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="flex-1 text-[23px] font-medium tracking-tight">
-                  {m.name}
-                </span>
-                <span className="font-mono text-[18px] text-muted-foreground">
-                  {m.id}
-                </span>
+                <span className="flex-1 text-[32px] font-medium tracking-tight">{m.name}</span>
+                <span className="font-mono text-[24px] text-muted-foreground">{m.id}</span>
               </li>
             </R>
-          ))}{" "}
+          ))}
         </ul>
       </div>
       <motion.div
-        className="absolute top-1/2 right-[70px] aspect-square h-[940px] -translate-y-1/2"
+        className="absolute top-1/2 right-[40px] aspect-square h-[960px] -translate-y-1/2"
         initial={{ opacity: 0, scale: 0.92, rotate: -8 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
         transition={{ duration: 1.1, delay: 0.2, ease: EASE }}
@@ -387,89 +368,56 @@ export function Members() {
     </section>
   );
 }
-/* ───────────────────────── 03 · Agenda ───────────────────────── */ const AGENDA =
-  [
-    {
-      n: "01",
-      t: "Tổng quan chuyển đổi",
-      s: ["Khái niệm", "Lý do và mục tiêu", "Khó khăn và chuẩn bị"],
-      to: 3,
-    },
-    {
-      n: "03",
-      t: "Chuyển đổi song song",
-      s: ["Cơ chế vận hành", "Ưu điểm", "Nhược điểm"],
-      to: 5,
-    },
-    {
-      n: "04",
-      t: "Chuyển đổi từng giai đoạn",
-      s: ["Quy trình 6 bước", "Kiểm soát rủi ro", "Trường hợp và ví dụ"],
-      to: 6,
-    },
-    {
-      n: "05",
-      t: "Chuyển đổi thí điểm",
-      s: ["Chọn nơi thử nghiệm", "Đánh giá kết quả", "Phát hiện và sửa lỗi"],
-      to: 9,
-    },
-    {
-      n: "06",
-      t: "Di chuyển dữ liệu",
-      s: ["Quy trình ETL", "Vấn đề thường gặp", "Kiểm tra dữ liệu"],
-      to: 11,
-    },
-    {
-      n: "07",
-      t: "Rủi ro, kiểm thử, dự phòng",
-      s: [
-        "Kiểm thử trước triển khai",
-        "Sao lưu và đào tạo",
-        "Kế hoạch dự phòng",
-      ],
-      to: 13,
-    },
-  ];
+/* ───────────────────────── 03 · Agenda ───────────────────────── */
+const AGENDA = [
+  { n: 1, t: "Tổng quan chuyển đổi", s: ["Khái niệm, lý do", "Mục tiêu, khó khăn"], to: 3 },
+  { n: 2, t: "Chuyển đổi song song", s: ["Cơ chế vận hành", "Ưu, nhược điểm"], to: 5 },
+  { n: 3, t: "Chuyển đổi từng giai đoạn", s: ["Quy trình 6 bước", "Ví dụ siêu thị"], to: 6 },
+  { n: 4, t: "Chuyển đổi thí điểm", s: ["Chọn nơi thử nghiệm", "Phát hiện, sửa lỗi"], to: 9 },
+  { n: 5, t: "Di chuyển dữ liệu", s: ["Quy trình ETL", "Vấn đề, kiểm tra"], to: 11 },
+  { n: 6, t: "Rủi ro, kiểm thử, dự phòng", s: ["Kiểm thử", "Sao lưu, đào tạo"], to: 13 },
+];
 export function Agenda() {
   const { goTo } = useDeck();
   return (
-    <section className="absolute inset-0 flex flex-col px-[110px] pt-[72px] pb-[56px]">
+    <section className="absolute inset-0 flex flex-col px-[100px] pt-[56px] pb-[44px]">
       <R i={0}>
         <div className="eyebrow">
-          <span className="dot" /> Mục lục{" "}
+          <span className="dot" /> Mục lục
         </div>
       </R>
       <R i={1}>
         <h2 className="title">Nội dung bài thuyết trình</h2>
       </R>
-      <div className="mt-10 grid flex-1 grid-cols-3 grid-rows-2 gap-6">
+      <div className="mt-8 grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-6">
         {AGENDA.map((a, k) => (
           <R key={a.n} i={2 + k} className="h-full">
             <button
               onClick={() => goTo(a.to)}
-              className="island group flex h-full w-full flex-col p-9 text-left transition-transform duration-300 hover:-translate-y-1.5"
+              className="panel-tint group flex h-full w-full flex-col items-start justify-between rounded-[22px] p-9 text-left transition-transform duration-300 hover:-translate-y-1.5"
             >
-              <div className="flex items-start justify-between">
-                <span className="font-display text-[88px] leading-none font-semibold tracking-[-0.05em] text-foreground/15 transition-colors group-hover:text-brand">
-                  {a.n}{" "}
-                </span>
-                <span className="inline-flex size-12 items-center justify-center rounded-full bg-muted text-foreground transition-colors group-hover:bg-brand group-hover:text-white">
-                  <ArrowUpRight className="size-6" />
+              <div className="flex w-full items-center justify-between">
+                <Num n={a.n} />
+                <span className="grid size-[56px] place-items-center rounded-full bg-card/80 text-foreground ring-1 ring-border transition-colors group-hover:bg-brand group-hover:text-white [&_svg]:size-[30px]">
+                  <ArrowUpRight />
                 </span>
               </div>
-              <div className="font-display mt-auto text-[33px] leading-tight font-semibold tracking-tight">
-                {a.t}
+              <div>
+                <div className="font-display text-[44px] leading-[1.1] font-semibold tracking-tight">
+                  {a.t}
+                </div>
+                <ul className="mt-4 space-y-1">
+                  {a.s.map((x) => (
+                    <li key={x} className="flex items-center gap-3 text-[28px] text-foreground/70">
+                      <span className="size-2.5 rounded-full bg-brand" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="mt-4 flex h-[84px] flex-wrap content-start gap-2">
-                {a.s.map((x) => (
-                  <li key={x} className="chip !text-[15.5px]">
-                    {x}{" "}
-                  </li>
-                ))}{" "}
-              </ul>
             </button>
           </R>
-        ))}{" "}
+        ))}
       </div>
     </section>
   );

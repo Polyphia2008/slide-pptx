@@ -1,8 +1,9 @@
 "use client";
 import type { ReactNode } from "react";
-import { Check, X } from "lucide-react";
+import { Check, Xmark } from "defeat-icons-react";
 import { cn } from "@/lib/utils";
 import { IconBox, R } from "./ui";
+
 export function Row({
   icon,
   title,
@@ -18,18 +19,17 @@ export function Row({
 }) {
   return (
     <R i={i} className={className}>
-      <div className="island flex h-full items-center gap-5 p-6">
+      <div className="panel flex h-full items-center gap-6 px-7 py-5">
         <IconBox>{icon}</IconBox>
         <div className="min-w-0">
-          <div className="h-card !text-[27px]">{title}</div>
-          {children && (
-            <p className="p-small mt-1.5 !text-[21.5px]">{children}</p>
-          )}{" "}
+          <div className="h-card">{title}</div>
+          {children && <p className="p-small mt-1">{children}</p>}
         </div>
       </div>
     </R>
   );
 }
+
 export function Label({
   children,
   className,
@@ -39,6 +39,7 @@ export function Label({
 }) {
   return <div className={cn("label", className)}>{children}</div>;
 }
+
 export function Bullet({
   children,
   kind = "pro",
@@ -47,29 +48,28 @@ export function Bullet({
   kind?: "pro" | "con";
 }) {
   return (
-    <li className="flex gap-4">
+    <li className="flex items-center gap-5">
       <span
         className={cn(
-          "mt-[3px] inline-flex size-[30px] shrink-0 items-center justify-center rounded-full",
+          "grid size-[46px] shrink-0 place-items-center rounded-full [&_svg]:size-[26px]",
           kind === "pro"
-            ? "bg-foreground text-background"
-            : "bg-tint text-brand-deep ring-1 ring-tint-edge dark:text-[#ff8c91]",
+            ? "gloss text-white ring-2 ring-white/70 dark:ring-white/20"
+            : "bg-foreground text-background",
         )}
       >
-        {kind === "pro" ? (
-          <Check className="size-[17px]" strokeWidth={2.6} />
-        ) : (
-          <X className="size-[17px]" strokeWidth={2.6} />
-        )}{" "}
+        {kind === "pro" ? <Check /> : <Xmark />}
       </span>
-      <span className="p-body !text-[23px] !leading-[1.4]">{children}</span>
+      <span className="p-body !leading-[1.25]">{children}</span>
     </li>
   );
 }
+
 export function B({ children }: { children: ReactNode }) {
   return <strong className="font-semibold text-foreground">{children}</strong>;
 }
-/** Simple two-column table drawn with divs so it scales with the stage. */ export function Table({
+
+/** Simple two-column table drawn with divs so it scales with the stage. */
+export function Table({
   head,
   rows,
   cols = "380px 1fr",
@@ -86,11 +86,9 @@ export function B({ children }: { children: ReactNode }) {
 }) {
   return (
     <R i={i} className={className}>
-      <div
-        className={cn("island overflow-hidden", fill && "flex h-full flex-col")}
-      >
+      <div className={cn("panel overflow-hidden", fill && "flex h-full flex-col")}>
         <div
-          className="grid bg-foreground px-7 py-4 text-background"
+          className="grid bg-foreground px-8 py-5 text-background"
           style={{ gridTemplateColumns: cols }}
         >
           <span className="label !text-background/70">{head[0]}</span>
@@ -100,19 +98,20 @@ export function B({ children }: { children: ReactNode }) {
           <div
             key={k}
             className={cn(
-              "grid items-center gap-x-6 border-t px-7 py-[18px]",
+              "grid items-center gap-x-8 border-t px-8 py-5",
               fill && "flex-1",
             )}
             style={{ gridTemplateColumns: cols }}
           >
-            <span className="text-[22px] leading-snug font-semibold">{a}</span>
-            <span className="p-small !text-[20.5px]">{b}</span>
+            <span className="text-[30px] leading-snug font-semibold">{a}</span>
+            <span className="p-small">{b}</span>
           </div>
-        ))}{" "}
+        ))}
       </div>
     </R>
   );
 }
+
 export function Img({
   src,
   alt,
@@ -120,6 +119,7 @@ export function Img({
   h,
   className,
   white,
+  fit,
 }: {
   src: string;
   alt: string;
@@ -127,22 +127,27 @@ export function Img({
   h: number;
   className?: string;
   white?: boolean;
+  fit?: boolean;
 }) {
   return (
     <div
       className={cn(
         "overflow-hidden rounded-[22px] ring-1 ring-border",
         white && "bg-white p-3",
+        fit && "flex items-center justify-center",
         className,
       )}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}{" "}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt={alt}
         width={w}
         height={h}
-        className="block h-auto w-full rounded-[14px]"
+        className={cn(
+          "block rounded-[14px]",
+          fit ? "max-h-full w-auto max-w-full object-contain" : "h-auto w-full",
+        )}
       />
     </div>
   );

@@ -5,11 +5,14 @@ Bộ slide dạng web (thay cho PowerPoint) cho tiểu luận Tin học, nội d
 ## Công nghệ
 - Next.js 16 (App Router, Turbopack) + React 19 + TypeScript
 - Tailwind CSS v4, bộ component kiểu shadcn/ui viết trên Radix UI (button, tooltip, progress, dialog, tabs)
-- `motion` cho animation và chuyển cảnh; SVG động cho sơ đồ
+- `motion` cho animation; chuyển slide kiểu quét (mask + blur + dải đỏ) lấy ý tưởng từ defeat.vn; SVG động cho sơ đồ
+- Icon: `defeat-icons-react` (bản React của defeat-icons; `defeat-icons-solid` chỉ dành cho SolidJS)
+- Thẻ `panel-tint`, huy hiệu số `gloss` (theo defeat.vn); khung GemCard viền vát + tia xoay + viên ngọc đỏ (SVG)
+- Nền động kiểu msv.vn: quầng sáng đỏ/hồng trôi, hạt chấm, sao lấp lánh, sao băng
 - three.js (`@react-three/fiber`) làm nền 3D: lưới hệ thống cũ, luồng dữ liệu, cầu hệ thống mới
 - Giao diện: nền trung tính, một màu nhấn đỏ (tham khảo defeat.vn), chữ Inter / Lexend / JetBrains Mono
 
-## Danh sách slide (15)
+## Danh sách slide (16)
 1. Bìa
 2. Thành viên nhóm (SVG quỹ đạo có animation)
 3. Mục lục (bấm để nhảy tới phần)
@@ -25,6 +28,9 @@ Bộ slide dạng web (thay cho PowerPoint) cho tiểu luận Tin học, nội d
 13. Di chuyển dữ liệu: vấn đề và kiểm tra
 14. Rủi ro và kiểm thử
 15. Sao lưu, đào tạo, dự phòng, kết luận
+16. Cảm ơn các bạn đã chú ý lắng nghe (thông tin nhóm, giảng viên)
+
+Nội dung đã rút gọn, cỡ chữ lớn (tiêu đề 78px, nội dung 28–32px trên khung 1920×1080) để người thuyết trình tự diễn giải.
 
 Mục 2 (Phương pháp chuyển đổi trực tiếp) để trống trong file Word nên được bỏ qua có chủ ý.
 
