@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--card-foreground);
+  --color-primary: var(--brand);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--brand);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-tint: var(--tint);
+  --color-tint-edge: var(--tint-edge);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-lexend), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono:
+    var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+} /* Palette lifted from defeat.vn: neutral ink / paper with one red accent */
+:root {
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --muted: #f0f0f3;
+  --muted-foreground: #5d5d66;
+  --border: rgba(0, 0, 0, 0.09);
+  --brand: #e72023;
+  --brand-deep: #a8141a;
+  --tint: #ffe9ea;
+  --tint-edge: #ffc9cc;
+  --island-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04),
+    0 28px 56px -32px rgba(15, 15, 30, 0.28);
+}
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #141416;
+  --card-foreground: #fafafa;
+  --muted: #1a1a1d;
+  --muted-foreground: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.11);
+  --brand: #f22135;
+  --brand-deep: #a8141a;
+  --tint: #2a1418;
+  --tint-edge: #45121a;
+  --island-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07), 0 28px 56px -28px rgba(0, 0, 0, 0.85);
+}
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+@layer components {
+  /* All slide typography is authored for a 1920 x 1080 stage */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 19px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .eyebrow .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--brand);
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--brand) 18%, transparent);
+  }
+  .title {
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 62px;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .island {
+    position: relative;
+    border-radius: 28px;
+    background: color-mix(in oklab, var(--card) 90%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--island-shadow);
+  }
+  .island-tint {
+    background: color-mix(in oklab, var(--tint) 92%, transparent);
+    box-shadow: 0 0 0 1px var(--tint-edge);
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .h-card {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .p-body {
+    font-size: 22px;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--foreground) 74%, transparent);
+  }
+  .p-small {
+    font-size: 19.5px;
+    line-height: 1.48;
+    color: color-mix(in oklab, var(--foreground) 70%, transparent);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    background: var(--muted);
+    color: var(--foreground);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .chip-brand {
+    background: var(--tint);
+    color: var(--brand-deep);
+    box-shadow: 0 0 0 1px var(--tint-edge);
+  }
+  .dark .chip-brand {
+    color: #ff8c91;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+.star {
+  animation: twinkle var(--t, 3s) ease-in-out infinite;
+  animation-delay: var(--dl, 0s);
+}
+.flow-dash {
+  stroke-dasharray: 8 12;
+  animation: dash-flow 1.4s linear infinite;
+}
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: pulse-ring 2.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .flow-dash,
+  .pulse-ring {
+    animation: none;
+  }
+}
