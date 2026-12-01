@@ -120,6 +120,7 @@ export default function Deck() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.target as HTMLElement | null)?.tagName === "VIDEO") return;
       switch (e.key) {
         case "ArrowRight":
         case "ArrowDown":

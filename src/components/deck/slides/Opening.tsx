@@ -392,13 +392,13 @@ export function Members() {
 }
 /* ───────────────────────── 03 · Agenda ───────────────────────── */
 const AGENDA = [
-  { n: 1, t: "Tổng quan chuyển đổi", s: ["Khái niệm, lý do", "Mục tiêu, khó khăn"], to: 3 },
-  { n: 2, t: "Chuyển đổi trực tiếp", s: ["Tắt cũ, bật mới", "Ưu, nhược, rủi ro"], to: 5 },
-  { n: 3, t: "Chuyển đổi song song", s: ["Cơ chế vận hành", "Ưu, nhược điểm"], to: 7 },
-  { n: 4, t: "Chuyển đổi từng giai đoạn", s: ["Quy trình 6 bước", "Ví dụ siêu thị"], to: 8 },
-  { n: 5, t: "Chuyển đổi thí điểm", s: ["Chọn nơi thử nghiệm", "Phát hiện, sửa lỗi"], to: 11 },
-  { n: 6, t: "Di chuyển dữ liệu", s: ["Quy trình ETL", "Vấn đề, kiểm tra"], to: 13 },
-  { n: 7, t: "Rủi ro, kiểm thử, dự phòng", s: ["Kiểm thử", "Sao lưu, đào tạo"], to: 15 },
+  { n: 1, t: "Tổng quan chuyển đổi", s: ["Khái niệm, lý do", "Mục tiêu, khó khăn"], to: 4 },
+  { n: 2, t: "Chuyển đổi trực tiếp", s: ["Tắt cũ, bật mới", "Ưu, nhược, rủi ro"], to: 6 },
+  { n: 3, t: "Chuyển đổi song song", s: ["Cơ chế vận hành", "Ưu, nhược điểm"], to: 8 },
+  { n: 4, t: "Chuyển đổi từng giai đoạn", s: ["Quy trình 6 bước", "Ví dụ siêu thị"], to: 9 },
+  { n: 5, t: "Chuyển đổi thí điểm", s: ["Chọn nơi thử nghiệm", "Phát hiện, sửa lỗi"], to: 12 },
+  { n: 6, t: "Di chuyển dữ liệu", s: ["Quy trình ETL", "Vấn đề, kiểm tra"], to: 14 },
+  { n: 7, t: "Rủi ro, kiểm thử, dự phòng", s: ["Kiểm thử", "Sao lưu, đào tạo"], to: 16 },
 ];
 export function Agenda() {
   const { goTo } = useDeck();

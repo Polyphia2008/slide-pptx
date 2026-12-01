@@ -8,6 +8,7 @@ import { PilotBugs, PilotConcept } from "./Pilot";
 import { DataIssues, DataProcess } from "./Data";
 import { RiskPlan, RiskTesting } from "./Risk";
 import { Closing } from "./Closing";
+import { VideoIntro } from "./Video";
 export type SlideDef = {
   title: string;
   group: string;
@@ -21,6 +22,7 @@ export const SLIDES: SlideDef[] = [
   },
   { title: "Thành viên nhóm 7", group: "Mở đầu", Component: Members },
   { title: "Nội dung bài thuyết trình", group: "Mở đầu", Component: Agenda },
+  { title: "Video mở bài", group: "Mở đầu", Component: VideoIntro },
   {
     title: "Khái niệm và lý do chuyển đổi",
     group: "Tổng quan",

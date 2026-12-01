@@ -14,25 +14,26 @@ Bộ slide dạng web (thay cho PowerPoint) cho tiểu luận Tin học, nội d
 - three.js (`@react-three/fiber`) làm nền 3D: lưới hệ thống cũ, luồng dữ liệu, cầu hệ thống mới
 - Giao diện: nền trung tính, một màu nhấn đỏ (tham khảo defeat.vn), chữ Inter / Lexend / JetBrains Mono
 
-## Danh sách slide (18)
+## Danh sách slide (19)
 1. Bìa
 2. Thành viên nhóm (SVG quỹ đạo + tiêu đề anime.js `splitText`)
 3. Mục lục (7 mục, bấm để nhảy tới phần)
-4. Khái niệm và lý do chuyển đổi
-5. Mục tiêu, khó khăn, chuẩn bị
-6. Chuyển đổi trực tiếp: khái niệm và quy trình 4 bước
-7. Chuyển đổi trực tiếp: ưu, nhược điểm, khi nào nên dùng
-8. Chuyển đổi song song
-9. Chuyển đổi từng giai đoạn: khái niệm và quy trình
-10. Từng giai đoạn: ưu, nhược điểm
-11. Từng giai đoạn: kiểm soát rủi ro và ví dụ
-12. Chuyển đổi thí điểm: khái niệm, chọn nơi, đánh giá
-13. Thí điểm: phát hiện và sửa lỗi
-14. Di chuyển dữ liệu: quy trình ETL
-15. Di chuyển dữ liệu: vấn đề và kiểm tra
-16. Rủi ro và kiểm thử
-17. Sao lưu, đào tạo, dự phòng, kết luận
-18. Cảm ơn các bạn đã chú ý lắng nghe (thông tin nhóm, giảng viên)
+4. **Video mở bài** (`/videos/intro.mp4`, Discord viết lại app bằng Rust) - nằm giữa Mục lục và nội dung bài học
+5. Khái niệm và lý do chuyển đổi
+6. Mục tiêu, khó khăn, chuẩn bị
+7. Chuyển đổi trực tiếp: khái niệm và quy trình 4 bước
+8. Chuyển đổi trực tiếp: ưu, nhược điểm, khi nào nên dùng
+9. Chuyển đổi song song
+10. Chuyển đổi từng giai đoạn: khái niệm và quy trình
+11. Từng giai đoạn: ưu, nhược điểm
+12. Từng giai đoạn: kiểm soát rủi ro và ví dụ
+13. Chuyển đổi thí điểm: khái niệm, chọn nơi, đánh giá
+14. Thí điểm: phát hiện và sửa lỗi
+15. Di chuyển dữ liệu: quy trình ETL
+16. Di chuyển dữ liệu: vấn đề và kiểm tra
+17. Rủi ro và kiểm thử
+18. Sao lưu, đào tạo, dự phòng, kết luận
+19. Cảm ơn các bạn đã chú ý lắng nghe (thông tin nhóm, giảng viên)
 
 Nội dung đã rút gọn, cỡ chữ lớn (tiêu đề 78px, nội dung 28–32px trên khung 1920×1080) để người thuyết trình tự diễn giải.
 

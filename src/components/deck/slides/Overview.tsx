@@ -213,10 +213,10 @@ export function Prep() {
               <div className="mt-4 flex flex-1 flex-col justify-between gap-3">
                 {(
                   [
-                    ["Trực tiếp", 5],
-                    ["Song song", 7],
-                    ["Từng giai đoạn", 8],
-                    ["Thí điểm", 11],
+                    ["Trực tiếp", 6],
+                    ["Song song", 8],
+                    ["Từng giai đoạn", 9],
+                    ["Thí điểm", 12],
                   ] as const
                 ).map(([n, to]) => (
                   <button
